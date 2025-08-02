@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-01 10:12:08.224502",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_7gmf",
+  "maintenance_receipt_no",
+  "customer",
+  "seller",
+  "column_break_cinw",
+  "has_serial",
+  "serial_no",
+  "item_name",
+  "item_code",
+  "section_break_busv",
+  "descrption",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_7gmf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "maintenance_receipt_no",
+   "fieldtype": "Data",
+   "label": "Maintenance Receipt No",
+   "options": "Maintenance Intake",
+   "print_hide": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "seller",
+   "fieldtype": "Link",
+   "label": "Seller",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "column_break_cinw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_serial",
+   "fieldtype": "Check",
+   "label": "Has Serial?"
+  },
+  {
+   "depends_on": "eval:doc.has_serial==1",
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "label": "Serial Number",
+   "options": "Serial No"
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name"
+  },
+  {
+   "fieldname": "section_break_busv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "descrption",
+   "fieldtype": "Small Text",
+   "label": "Descrption"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Maintenance Intake",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "serial_no.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-06-02 14:18:47.585871",
+ "modified_by": "Administrator",
+ "module": "Maintenance Management",
+ "name": "Maintenance Intake",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
